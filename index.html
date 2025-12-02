@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control de Series</title>
+
+    <!-- Estilos CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Contenedor principal de la aplicación -->
+  <div class="contenedor-principal">
+    <header>
+      <h1>Control de Series</h1>
+    </header>
+
+    <main class="panel-control">
+      <!-- Estadísticas y Formulario -->
+      <aside class="barra-lateral">
+        <!-- Cajita de contadores ( series pendientes y vistas) -->
+        <div class="caja-contadores">
+          <div class="contador">
+            <span id="contador-pendientes" class="numero-estadistica">0</span>
+            <span class="etiqueta-estadistica">PENDIENTES</span>
+          </div>
+          <div class="contador">
+            <span id="contador-vistas" class="numero-estadistica">0</span>
+            <span class="etiqueta-estadistica">VISTAS</span>
+          </div>
+        </div>
+
+        <!-- Formulario para añadir más series -->
+        <div class="contenedor-formulario">
+          <form id="formulario-series">
+            <div class="grupo-formulario">
+              <label for="titulo">Título</label>
+              <input type="text" id="titulo">
+            </div>
+
+            <div class="grupo-formulario">
+              <label for="plataforma">Plataforma</label>
+              <select id="plataforma" required>
+                <option value="Netflix">Netflix</option>
+                <option value="HBO">HBO</option>
+                <option value="Amazon">Amazon</option>
+                <option value="Disney+">Disney+</option>
+              </select>
+            </div>
+
+            <div class="grupo-formulario">
+              <label for="estado">Estado</label>
+              <select id="estado" required>
+                <option value="pendiente">Pendiente</option>
+                <option value="vista">Vista</option>
+              </select>
+            </div>
+
+            <div class="grupo-formulario">
+              <label for="valoracion">Valoración (1-5⭐️)</label>
+              <input type="number" id="valoracion" min="1" max="5">
+            </div>
+
+            <button type="submit" class="boton-principal">Añadir a la lista</button>
+          </form>
+        </div>
+      </aside>
+
+      <!-- Lista de series -->
+      <section class="contenedor-lista">
+        <div id="lista-series" class="rejilla-series">
+          
+        </div>
+      </section>
+    </main>
+  </div>
+  <!-- Javascript -->
+  <script src="js/script.js"></script>
+</body>
+
+</html>

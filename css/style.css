@@ -1,0 +1,297 @@
+:root {
+  /* Colores base de la aplicación */
+  --fondo-oscuro: #1a1d29;
+  --fondo-tarjeta: #23263a;
+  --fondo-input: #151720;
+  --texto-principal: #ffffff;
+  --texto-secundario: #8b8d9b;
+  --acento-principal: #6c5ce7;
+  --acento-secundario: #a29bfe;
+  --estado-vista: #00b894;
+  --estado-vista-fondo: rgba(0, 184, 148, 0.1);
+  --estado-pendiente: #b2bec3;
+  --estado-pendiente-fondo: rgba(178, 190, 195, 0.1);
+  --peligro: #ff7675;
+  --estrella-llena: #fdcb6e;
+  --estrella-vacia: #636e72;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--fondo-oscuro);
+  color: var(--texto-principal);
+  min-height: 100vh;
+  /* Altura mínima de toda la pantalla */
+  padding: 2rem;
+}
+
+.contenedor-principal {
+  max-width: 1200px;
+  margin: 0 auto;
+  /* Centrar en la pantalla */
+}
+
+header {
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Diseño principal */
+.panel-control {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  /* Columna izquierda fija, derecha flexible */
+  gap: 2rem;
+}
+
+/* Estilos de la barra lateral */
+.caja-contadores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.contador {
+  background-color: var(--fondo-tarjeta);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.numero-estadistica {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.etiqueta-estadistica {
+  font-size: 0.75rem;
+  color: var(--texto-secundario);
+  letter-spacing: 1px;
+}
+
+.contenedor-formulario {
+  background-color: var(--fondo-tarjeta);
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.grupo-formulario {
+  margin-bottom: 1.25rem;
+}
+
+.grupo-formulario label {
+  display: block;
+  color: var(--texto-secundario);
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.grupo-formulario input,
+.grupo-formulario select {
+  width: 100%;
+  background-color: var(--fondo-input);
+  border: 1px solid transparent;
+  padding: 0.75rem;
+  border-radius: 8px;
+  color: var(--texto-principal);
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.grupo-formulario input:focus,
+.grupo-formulario select:focus {
+  border-color: var(--acento-principal);
+}
+
+.boton-principal {
+  width: 100%;
+  background-color: var(--acento-principal);
+  color: white;
+  border: none;
+  padding: 0.875rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.boton-principal:hover {
+  background-color: var(--acento-secundario);
+}
+
+/* Estilos de la lista de series */
+.rejilla-series {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta-serie {
+  background-color: var(--fondo-tarjeta);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 200px;
+}
+
+.cabecera-tarjeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.titulo-serie {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.plataforma-serie {
+  font-size: 0.875rem;
+  color: var(--texto-secundario);
+}
+
+.etiqueta-estado {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.etiqueta-estado.vista {
+  background-color: var(--estado-vista-fondo);
+  color: var(--estado-vista);
+}
+
+.etiqueta-estado.pendiente {
+  background-color: var(--estado-pendiente-fondo);
+  color: var(--estado-pendiente);
+}
+
+.cuerpo-tarjeta {
+  margin-top: 1rem;
+  flex-grow: 1;
+}
+
+.estrellas-valoracion {
+  color: var(--estrella-llena);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+}
+
+.acciones-tarjeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.boton-accion {
+  background: none;
+  border: none;
+  font-size: 0.875rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.boton-marcar-vista {
+  color: var(--acento-principal);
+  font-weight: 500;
+}
+
+.boton-marcar-vista:hover {
+  color: var(--acento-secundario);
+}
+
+.boton-eliminar {
+  color: var(--texto-secundario);
+}
+
+.boton-eliminar:hover {
+  color: var(--peligro);
+}
+
+/*  Nueva valoración  */
+.modal-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-contenido {
+  background: var(--fondo-tarjeta);
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+#estrellas-modal span {
+  font-size: 2rem;
+  margin: 0 5px;
+  cursor: pointer;
+  color: var(--estrella-llena);
+  transition: transform 0.2s;
+}
+
+#estrellas-modal span:hover {
+  transform: scale(1.2);
+}
+
+#confirmar-valoracion {
+  padding: 0.5rem 1rem;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--acento-principal);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#confirmar-valoracion:hover {
+  background: var(--acento-secundario);
+}
+
+/* Diseño para móviles */
+@media (max-width: 768px) {
+  .panel-control {
+    grid-template-columns: 1fr;
+  }
+
+  .caja-contadores {
+    grid-template-columns: 1fr 1fr;
+  }
+}
